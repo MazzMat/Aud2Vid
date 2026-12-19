@@ -9,6 +9,8 @@ Interfaccia in italiano e inglese.
 
 **[Scarica Aud2Vid](https://github.com/MazzMat/Aud2Vid/releases/latest)** per Mac, Windows e Linux: FFmpeg è già incluso.
 
+<img src="docs/avanzata.png" width="760" alt="Aud2Vid in modalità Avanzata: due registrazioni in fila, forma d'onda con i tagli, anteprima dello sfondo e parametri del video">
+
 ## Sviluppo
 
 Servono Go, Wails v2 e FFmpeg (con `libx264`). Non serve Node: l'interfaccia è HTML/CSS/JS senza dipendenze.
