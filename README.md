@@ -7,6 +7,8 @@ Trasforma una registrazione audio in un video MP4 con uno sfondo fisso: immagine
 
 Interfaccia in italiano e inglese.
 
+**[Scarica Aud2Vid](https://github.com/MazzMat/Aud2Vid/releases/latest)** per Mac, Windows e Linux: FFmpeg è già incluso.
+
 ## Sviluppo
 
 Servono Go, Wails v2 e FFmpeg (con `libx264`). Non serve Node: l'interfaccia è HTML/CSS/JS senza dipendenze.
@@ -46,10 +48,19 @@ I pacchetti in `dist/` includono un FFmpeg ridotto, compilato dai sorgenti uffic
 
 `TestBundled` prova un FFmpeg con i parametri veri dell'app (variabili `AUD2VID_TOOLS` e `AUD2VID_MEDIA`).
 
-FFmpeg e x264 sono GPL: `Aud2Vid-sorgenti-ffmpeg.zip` va distribuito insieme ai pacchetti.
+### Sorgenti di FFmpeg e x264
+
+I pacchetti contengono `ffmpeg` e `ffprobe` compilati da questi sorgenti, senza modifiche:
+
+| | Sorgenti | SHA-256 |
+|---|---|---|
+| FFmpeg 9.1 | [ffmpeg-9.1.tar.xz](https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz) | `1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433` |
+| x264 | [commit b35605ac](https://code.videolan.org/videolan/x264/-/tree/b35605ace3ddf7c1a5d67a2eb553f034aef41d55) | |
+
+La configurazione usata è in [`pacchetti/compila-ffmpeg.sh`](pacchetti/compila-ffmpeg.sh).
 
 ## Licenza
 
 Copyright (C) 2026 MazzMat
 
-Aud2Vid è software libero, distribuito con licenza [GNU AGPL versione 3](LICENSE), senza alcuna garanzia. FFmpeg e x264, inclusi nei pacchetti come programmi separati, mantengono la loro licenza GPL versione 2 o successiva.
+Aud2Vid è software libero, distribuito con licenza [GNU AGPL versione 3](LICENSE), senza alcuna garanzia. FFmpeg e x264, inclusi nei pacchetti come programmi separati, sono distribuiti con licenza GNU GPL versione 3.

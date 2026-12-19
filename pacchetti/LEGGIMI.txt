@@ -41,11 +41,14 @@ LICENZE / LICENSES
   Source code:
     https://github.com/MazzMat/Aud2Vid
 
-  Aud2Vid usa come programmi separati FFmpeg 9.1 e, al suo interno, x264,
-  distribuiti con licenza GNU GPL versione 2 o successiva (file GPLv2.txt).
-  I sorgenti completi e lo script di compilazione sono nell'archivio
-  Aud2Vid-sorgenti-ffmpeg.zip, distribuito insieme a questo pacchetto.
-  Aud2Vid runs FFmpeg 9.1 (including x264) as separate programs, licensed under
-  the GNU GPL version 2 or later (GPLv2.txt). Complete sources and the build
-  script are in Aud2Vid-sorgenti-ffmpeg.zip, distributed with this package.
+  Aud2Vid usa come programmi separati ffmpeg e ffprobe 9.1, che contengono x264.
+  Sono distribuiti qui con licenza GNU GPL versione 3 (file GPLv3.txt).
+  Aud2Vid runs ffmpeg and ffprobe 9.1, which contain x264, as separate programs.
+  They are distributed here under the GNU GPL version 3 (GPLv3.txt).
+  Sorgenti esatti, non modificati / Exact, unmodified sources:
+    FFmpeg 9.1  https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+    x264        https://code.videolan.org/videolan/x264/-/tree/b35605ace3ddf7c1a5d67a2eb553f034aef41d55
+  Script di compilazione / Build scripts:
+    https://github.com/MazzMat/Aud2Vid/tree/v0.1.0/pacchetti
+
   Le altre licenze sono in LICENZE-TERZI.txt / Other licenses: LICENZE-TERZI.txt

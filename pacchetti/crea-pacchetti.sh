@@ -2,8 +2,7 @@
 # Crea in dist/ i pacchetti per Mac (universale), Windows e Linux.
 # Uso, dal Mac con Docker attivo: pacchetti/crea-pacchetti.sh <cartella di lavoro>
 # La cartella di lavoro contiene:
-#   dl/          ffmpeg-9.1.tar.xz e x264.tar.gz (sorgenti)
-#   src/         gli stessi sorgenti estratti in ffmpeg/ e x264/
+#   src/         sorgenti estratti in ffmpeg/ e x264/ (link nel README)
 #   out/         risultati di compila-ffmpeg.sh per i sei sistemi
 #   go-amd64/ e go-arm64/  Go per Linux
 # e servono le immagini Docker aud2vid-app:amd64 e aud2vid-app:arm64.
@@ -15,7 +14,7 @@ version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["info"
 code=$w/codice; stage=$(mktemp -d "$w/pacchetti.XXXXXX"); dist=$root/dist
 mkdir -p "$code" "$dist" "$w/log"
 # Si compila una copia: l'app in build/bin può restare aperta.
-rsync -a --delete --exclude build/bin --exclude dist --exclude icone "$root/" "$code/"
+rsync -a --delete --exclude build/bin --exclude dist --exclude icone --exclude .git "$root/" "$code/"
 
 # Licenze delle librerie Go usate su almeno un sistema
 (cd "$code" && for os in darwin windows linux; do
@@ -27,7 +26,7 @@ done | sort -u | while IFS='|' read -r mod ver dir; do
   [ $found = 1 ] || { echo "licenza non trovata: $mod" >&2; echo "(vedi https://$mod)"; }
 done; printf '\n======== Go ========\n\n'; cat "$w/go-arm64/go/LICENSE") > "$stage/LICENZE-TERZI.txt"
 
-docs() { cp "$root/pacchetti/LEGGIMI.txt" "$stage/LICENZE-TERZI.txt" "$1/"; cp "$w/src/ffmpeg/COPYING.GPLv2" "$1/GPLv2.txt"; cp "$root/LICENSE" "$1/AGPLv3.txt"; }
+docs() { cp "$root/pacchetti/LEGGIMI.txt" "$stage/LICENZE-TERZI.txt" "$1/"; cp "$w/src/ffmpeg/COPYING.GPLv3" "$1/GPLv3.txt"; cp "$root/LICENSE" "$1/AGPLv3.txt"; }
 
 linux() { # architettura
   docker run --rm --platform "linux/$1" -v "$code:/code:ro" -v "$w/go-$1/go:/usr/local/go:ro" -v "$modcache:/mod:ro" -v "$stage:/stage" \
@@ -62,11 +61,7 @@ for a in amd64 arm64; do
   (cd "$stage/windows-$a" && zip -qrX "$dist/Aud2Vid-$version-windows-$a.zip" Aud2Vid)
 done
 
-s=$stage/sorgenti/Aud2Vid-sorgenti-ffmpeg; mkdir -p "$s"
-cp "$w/dl/ffmpeg-9.1.tar.xz" "$w/dl/x264.tar.gz" "$root/pacchetti/compila-ffmpeg.sh" "$s/"
-rm -f "$dist/Aud2Vid-sorgenti-ffmpeg.zip"; (cd "$stage/sorgenti" && zip -qrX "$dist/Aud2Vid-sorgenti-ffmpeg.zip" .)
-
 wait $la || { tail -20 "$w/log/linux-arm64.log"; exit 1; }
 wait $lx || { tail -20 "$w/log/linux-amd64.log"; exit 1; }
-(cd "$dist" && shasum -a 256 Aud2Vid-*.zip Aud2Vid-*.tar.gz > SHA256.txt)
+(cd "$dist" && shasum -a 256 "Aud2Vid-$version-"*.zip "Aud2Vid-$version-"*.tar.gz > SHA256.txt)
 ls -lh "$dist"
