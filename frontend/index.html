@@ -22,6 +22,7 @@
     <option value="it">Italiano</option>
     <option value="en">English</option>
   </select>
+  <button id="about" aria-label="Informazioni"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.01"/></svg></button>
 </header>
 <main>
   <section class="row" id="audioBox">
@@ -151,6 +152,16 @@
     <label>Nome <input type="text" name="name" maxlength="60"></label>
     <p class="muted">Il modello ricorda grafica e parametri, non il titolo e il sottotitolo.</p>
     <div class="actions"><button value="cancel">Annulla</button><button value="ok" class="primary">Salva</button></div>
+  </form>
+</dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+  <form method="dialog">
+    <h3 id="aboutTitle">Aud2Vid <span id="version" class="muted"></span></h3>
+    <p>Trasforma una registrazione audio in un video con sfondo fisso.</p>
+    <p>Creato da <strong>MazzMat</strong> <span class="muted">© 2026</span></p>
+    <div class="links"><button type="button" class="link" id="openDownload">Scarica l'ultima versione</button><button type="button" class="link" id="openSource">Codice sorgente</button></div>
+    <p class="muted">Software libero con licenza GNU AGPL v3, senza alcuna garanzia. Include FFmpeg e x264 (GNU GPL v3).</p>
+    <div class="actions"><button value="ok" class="primary" autofocus>Chiudi</button></div>
   </form>
 </dialog>
 <script src="app.js"></script>

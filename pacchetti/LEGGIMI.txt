@@ -49,6 +49,6 @@ LICENZE / LICENSES
     FFmpeg 9.1  https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
     x264        https://code.videolan.org/videolan/x264/-/tree/b35605ace3ddf7c1a5d67a2eb553f034aef41d55
   Script di compilazione / Build scripts:
-    https://github.com/MazzMat/Aud2Vid/tree/v0.1.0/pacchetti
+    https://github.com/MazzMat/Aud2Vid/tree/v0.1.1/pacchetti
 
   Le altre licenze sono in LICENZE-TERZI.txt / Other licenses: LICENZE-TERZI.txt

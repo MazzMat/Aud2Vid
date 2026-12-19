@@ -123,9 +123,16 @@ const EN = {
   "Questo nome è riservato: scegline un altro.": "This name is reserved: choose another one.",
   "L'orario deve essere come 1:02:30.": "The time must look like 1:02:30.",
   "L'inizio deve venire prima della fine.": "The start must come before the end.",
+  "Informazioni": "About",
+  "Trasforma una registrazione audio in un video con sfondo fisso.": "Turns an audio recording into a video with a still background.",
+  "Creato da": "Created by",
+  "Scarica l'ultima versione": "Download the latest version",
+  "Codice sorgente": "Source code",
+  "Software libero con licenza GNU AGPL v3, senza alcuna garanzia. Include FFmpeg e x264 (GNU GPL v3).": "Free software under the GNU AGPL v3 license, with no warranty. Includes FFmpeg and x264 (GNU GPL v3).",
+  "Chiudi": "Close",
 };
 // Parole uguali nelle due lingue: servono solo a riconoscere le traduzioni dimenticate.
-const SAME = new Set(["Aud2Vid", "Video", "Audio", "Bitrate", "Keyframe", "Italiano", "English", "Base", "−", "+"]);
+const SAME = new Set(["Aud2Vid", "Video", "Audio", "Bitrate", "Keyframe", "Italiano", "English", "Base", "−", "+", "MazzMat", "© 2026"]);
 
 function t(text, ...args) {
   if (lang === "en" && !(text in EN) && !SAME.has(text)) console.warn("Traduzione mancante:", text);
@@ -269,7 +276,7 @@ function render() {
   $("videoHint").hidden = v.bitrateK >= min;
   $("videoHint").textContent = t("Con questo sfondo e questa risoluzione l'immagine può risultare sgranata: prova almeno {0} kbps.", min);
   renderAudio();
-  for (const el of document.querySelectorAll("main button, main input, main select, header button")) el.disabled = busy;
+  for (const el of document.querySelectorAll("main button, main input, main select, header button:not(#about)")) el.disabled = busy;
   $("pickOutput").disabled = busy || !tracks.length;
   $("create").hidden = busy; $("cancel").hidden = $("bar").hidden = !busy;
   $("create").disabled = !!blocker();
@@ -375,6 +382,16 @@ function setupDialog(kind) {
   f.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); d.close("ok"); } });
 }
 
+const SITE = "https://github.com/MazzMat/Aud2Vid";
+function setupAbout(version) {
+  $("version").textContent = version;
+  const open = () => { if (!document.querySelector("dialog[open]")) $("aboutDialog").showModal(); };
+  $("about").onclick = open;
+  window.runtime.EventsOn("about", open); // dal menu del Mac
+  $("openDownload").onclick = () => window.runtime.BrowserOpenURL(SITE + "/releases/latest");
+  $("openSource").onclick = () => window.runtime.BrowserOpenURL(SITE);
+}
+
 async function start() {
   collectTexts();
   const init = await api.Init(navigator.language);
@@ -388,7 +405,7 @@ async function start() {
   });
   for (const kind of ["image", "logo"])
     try { images[kind] = await loadImage(S.background[kind]); } catch { S.background[kind] = ""; }
-  setupDialog("video"); setupDialog("audio"); setupAdvanced();
+  setupDialog("video"); setupDialog("audio"); setupAdvanced(); setupAbout(init.version);
 
   for (const k of ["useImage", "useText"]) $(k).onchange = e => { S.background[k] = e.target.checked; changed(); idle(); };
   for (const k of ["title", "subtitle", "color", "textColor"]) $(k).oninput = e => { S.background[k] = e.target.value; changed(); idle(); };

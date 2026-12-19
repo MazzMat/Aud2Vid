@@ -2,6 +2,7 @@ package main
 
 import (
 	"embed"
+	"encoding/json"
 	"io/fs"
 	"log"
 
@@ -19,6 +20,22 @@ var files embed.FS
 //go:embed build/appicon.png
 var icon []byte
 
+//go:embed wails.json
+var project []byte
+
+// version è il numero indicato in wails.json, lo stesso usato per i pacchetti.
+func version() string {
+	var p struct {
+		Info struct {
+			ProductVersion string `json:"productVersion"`
+		} `json:"info"`
+	}
+	if err := json.Unmarshal(project, &p); err != nil {
+		log.Print(err)
+	}
+	return p.Info.ProductVersion
+}
+
 func main() {
 	assets, err := fs.Sub(files, "frontend")
 	if err != nil {
@@ -34,6 +51,7 @@ func main() {
 		AssetServer:      &assetserver.Options{Assets: assets, Handler: dataHandler{app.store, app.previews}},
 		BackgroundColour: &options.RGBA{R: 244, G: 245, B: 247, A: 255},
 		DragAndDrop:      &options.DragAndDrop{EnableFileDrop: true, DisableWebViewDrop: true},
+		Menu:             app.menu(),
 		Linux:            &linux.Options{Icon: icon, ProgramName: "Aud2Vid"},
 		OnStartup:        app.startup,
 		OnBeforeClose:    app.beforeClose,

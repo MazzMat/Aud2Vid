@@ -5,8 +5,10 @@
   "frontend:install": "",
   "frontend:build": "",
   "info": {
+    "companyName": "MazzMat",
     "productName": "Aud2Vid",
-    "productVersion": "0.1.0",
+    "productVersion": "0.1.1",
+    "copyright": "Copyright (C) 2026 MazzMat",
     "comments": "Da audio a video con sfondo fisso"
   }
 }

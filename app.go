@@ -115,11 +115,12 @@ type InitialState struct {
 	Defaults  settings.Settings `json:"defaults"`
 	Language  string            `json:"language"` // lingua effettiva, "it" o "en"
 	ToolError string            `json:"toolError"`
+	Version   string            `json:"version"`
 }
 
 // Init riceve la lingua del sistema, che il browser integrato già conosce.
 func (a *App) Init(systemLanguage string) InitialState {
-	s := InitialState{Settings: a.store.Load(), Defaults: settings.Default()}
+	s := InitialState{Settings: a.store.Load(), Defaults: settings.Default(), Version: version()}
 	l := a.SetLanguage(s.Settings.Language, systemLanguage)
 	s.Language, s.ToolError = l.Language, l.ToolError
 	return s
@@ -134,6 +135,7 @@ type LanguageState struct {
 func (a *App) SetLanguage(choice, systemLanguage string) LanguageState {
 	s := LanguageState{Language: i18n.Resolve(choice, systemLanguage)}
 	i18n.Set(s.Language)
+	a.updateMenu()
 	if _, err := media.FindTools(); err != nil {
 		s.ToolError = err.Error()
 	}
