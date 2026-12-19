@@ -1,0 +1,12 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Aud2Vid",
+  "outputfilename": "Aud2Vid",
+  "frontend:install": "",
+  "frontend:build": "",
+  "info": {
+    "productName": "Aud2Vid",
+    "productVersion": "0.1.0",
+    "comments": "Da audio a video con sfondo fisso"
+  }
+}

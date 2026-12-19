@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aud2Vid</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="modes" role="group" aria-label="Modalità">
+    <button id="modeBase">Base</button><button id="modeAdvanced">Avanzata</button>
+  </div>
+  <div id="templateBox" hidden>
+    <label for="template">Modello</label>
+    <select id="template"></select>
+    <button id="saveTemplate">Salva come…</button>
+    <button id="deleteTemplate" class="link">Elimina</button>
+  </div>
+  <select id="language" aria-label="Lingua">
+    <option value="">Lingua automatica</option>
+    <option value="it">Italiano</option>
+    <option value="en">English</option>
+  </select>
+</header>
+<main>
+  <section class="row" id="audioBox">
+    <div class="grow">
+      <h2>Registrazione</h2>
+      <p id="audioName" class="value">Nessun file scelto</p>
+      <p id="audioMeta" class="muted">Scegli un file o trascinalo qui</p>
+    </div>
+    <button id="toAdvanced" hidden>Modifica in Avanzata</button>
+    <button id="pickAudio">Scegli audio</button>
+  </section>
+
+  <section id="tracksBox" hidden>
+    <div class="row">
+      <h2 class="grow">Registrazioni</h2>
+      <p id="tracksTotal" class="muted"></p>
+      <button id="addAudio">Aggiungi audio</button>
+    </div>
+    <p id="tracksEmpty" class="muted">Aggiungi uno o più file, o trascinali qui. Verranno uniti in quest'ordine.</p>
+    <ol id="tracks"></ol>
+    <div id="editor" hidden>
+      <div class="row editorHead">
+        <strong id="editorName" class="grow path"></strong>
+        <button id="zoomOut" aria-label="Riduci zoom">−</button>
+        <button id="zoomIn" aria-label="Aumenta zoom">+</button>
+        <button id="zoomAll">Tutto</button>
+      </div>
+      <div id="wave">
+        <canvas id="waveCanvas"></canvas>
+        <div class="shade" id="shadeStart"></div><div class="shade" id="shadeEnd"></div>
+        <div id="cursor"></div>
+        <div class="handle" id="handleStart"></div><div class="handle end" id="handleEnd"></div>
+        <p id="waveWait"></p>
+      </div>
+      <input type="range" id="scroll" min="0" max="1000" aria-label="Scorri la forma d'onda">
+      <div class="transport">
+        <button id="play" class="playBtn">Ascolta</button>
+        <output id="position"></output>
+        <span class="grow"></span>
+        <label>Inizio <input type="text" id="startTime" spellcheck="false"></label>
+        <button id="startHere">Inizia qui</button>
+        <label>Fine <input type="text" id="endTime" spellcheck="false"></label>
+        <button id="endHere">Finisci qui</button>
+        <button id="clearCuts" class="link">Togli tagli</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sfondo</h2>
+    <div class="bg">
+      <div class="fields">
+        <div class="opt">
+          <label class="check"><input type="checkbox" id="useImage"> Immagine</label>
+          <div id="imageFields" class="inline">
+            <button id="dropImage" class="link">Togli</button>
+            <button id="pickImage">Scegli immagine</button>
+          </div>
+        </div>
+        <div class="opt">
+          <label class="check"><input type="checkbox" id="useText"> Scritta + logo</label>
+          <div id="logoFields" class="inline">
+            <button id="dropLogo" class="link">Togli</button>
+            <button id="pickLogo">Scegli logo</button>
+          </div>
+        </div>
+        <div id="textFields" class="fields">
+          <label>Titolo <input type="text" id="title" placeholder="Consiglio comunale"></label>
+          <label>Sottotitolo <input type="text" id="subtitle" placeholder="Seduta del…"></label>
+        </div>
+        <div class="colors">
+          <label class="color" id="textColorField"><input type="color" id="textColor"> Colore scritta</label>
+          <label class="color" id="colorField"><input type="color" id="color"> Colore sfondo</label>
+        </div>
+      </div>
+      <canvas id="preview" role="img" aria-label="Anteprima dello sfondo"></canvas>
+    </div>
+  </section>
+
+  <section class="lines">
+    <div class="row"><h2>Video</h2><p id="videoSummary" class="grow"></p><button id="editVideo">Modifica video</button></div>
+    <p id="videoHint" class="hint" hidden></p>
+    <div class="row"><h2>Audio</h2><p id="audioSummary" class="grow"></p><button id="editAudio">Modifica audio</button></div>
+    <div class="row"><h2>Salva in</h2><p id="output" class="grow path muted">Prima scegli la registrazione</p><button id="pickOutput" disabled>Cambia</button></div>
+  </section>
+</main>
+
+<footer>
+  <div id="status" class="grow" role="status"></div>
+  <progress id="bar" max="1" value="0" hidden></progress>
+  <button id="reveal" hidden>Apri cartella</button>
+  <button id="cancel" hidden>Annulla</button>
+  <button id="create" class="primary">Crea video</button>
+</footer>
+
+<dialog id="videoDialog">
+  <form method="dialog">
+    <h3>Parametri video</h3>
+    <label>Risoluzione <select name="size"></select></label>
+    <label>Fotogrammi al secondo <select name="fps"></select></label>
+    <label>Bitrate <select name="bitrateK"></select></label>
+    <label>Keyframe <select name="keyframeSec"></select></label>
+    <label>Profilo H.264 <select name="profile"></select></label>
+    <label class="check"><input type="checkbox" name="strictCBR"> Bitrate sempre costante (CBR rigoroso)</label>
+    <p class="muted">Attivalo solo se il servizio a cui invii il video lo richiede: il file diventa più grande senza migliorare.</p>
+    <div class="actions"><button type="button" class="link reset">Ripristina predefiniti</button><button value="cancel">Annulla</button><button value="ok" class="primary">Applica</button></div>
+  </form>
+</dialog>
+<dialog id="audioDialog">
+  <form method="dialog">
+    <h3>Parametri audio</h3>
+    <label>Bitrate <select name="bitrateK"></select></label>
+    <label>Campionamento <select name="sampleRate"></select></label>
+    <label>Canali <select name="channels"></select></label>
+    <div class="actions"><button type="button" class="link reset">Ripristina predefiniti</button><button value="cancel">Annulla</button><button value="ok" class="primary">Applica</button></div>
+  </form>
+</dialog>
+<dialog id="askDialog">
+  <form method="dialog">
+    <h3 id="askTitle"></h3><p id="askText"></p>
+    <div class="actions"><button value="cancel">Torna indietro</button><button value="ok" class="primary" id="askOk"></button></div>
+  </form>
+</dialog>
+<dialog id="nameDialog">
+  <form method="dialog">
+    <h3>Salva modello</h3>
+    <label>Nome <input type="text" name="name" maxlength="60"></label>
+    <p class="muted">Il modello ricorda grafica e parametri, non il titolo e il sottotitolo.</p>
+    <div class="actions"><button value="cancel">Annulla</button><button value="ok" class="primary">Salva</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+<script src="advanced.js"></script>
+</body>
+</html>

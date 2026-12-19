@@ -1,0 +1,6 @@
+FROM ubuntu:22.04
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential nasm pkg-config xz-utils gcc-x86-64-linux-gnu libc6-dev-amd64-cross diffutils && rm -rf /var/lib/apt/lists/*
+# libm.a del cross-compilatore cerca questi due file in un percorso fisso
+RUN mkdir -p /usr/lib/x86_64-linux-gnu \
+ && ln -s /usr/x86_64-linux-gnu/lib/libm-2.35.a /usr/x86_64-linux-gnu/lib/libmvec.a /usr/lib/x86_64-linux-gnu/ \
+ && echo 'int main(int c,char**v){return (int)__builtin_sin(c);}' > /tmp/t.c && x86_64-linux-gnu-gcc -static /tmp/t.c -lm -lpthread -o /tmp/t && rm /tmp/t /tmp/t.c

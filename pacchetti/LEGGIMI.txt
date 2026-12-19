@@ -1,0 +1,51 @@
+AUD2VID - da audio a video con sfondo fisso
+===========================================
+
+Non serve installare nulla: FFmpeg è già incluso. Tieni insieme i file di
+questa cartella.
+
+MAC (13 o successivo)
+  Apri lo zip e sposta Aud2Vid nelle Applicazioni. La prima volta macOS blocca
+  l'app perché non è firmata con un certificato Apple: provala ad aprire, poi
+  vai in Impostazioni di Sistema > Privacy e sicurezza e scegli "Apri comunque".
+
+WINDOWS (10 o 11)
+  Estrai tutto lo zip, poi apri Aud2Vid.exe. Se compare "PC protetto da
+  Windows": Ulteriori informazioni > Esegui comunque.
+  Serve Microsoft Edge WebView2, già presente su Windows 11.
+
+LINUX (Ubuntu 22.04, Debian 12 o più recenti)
+  Estrai l'archivio e avvia ./Aud2Vid. Serve WebKitGTK 4.1:
+    sudo apt install libwebkit2gtk-4.1-0
+
+
+AUD2VID - turn audio into a video with a still background
+=========================================================
+
+Nothing to install: FFmpeg is included. Keep the files in this folder together.
+
+MAC (13 or later): the first time, macOS blocks the app because it has no Apple
+certificate. Try to open it, then go to System Settings > Privacy & Security and
+choose "Open Anyway".
+WINDOWS (10 or 11): extract the whole zip, then open Aud2Vid.exe. If "Windows
+protected your PC" appears: More info > Run anyway. Needs Microsoft Edge
+WebView2, already present on Windows 11.
+LINUX (Ubuntu 22.04, Debian 12 or later): needs WebKitGTK 4.1:
+  sudo apt install libwebkit2gtk-4.1-0
+
+
+LICENZE / LICENSES
+  Aud2Vid - Copyright (C) 2026 MazzMat. Software libero con licenza GNU AGPL
+  versione 3 (file AGPLv3.txt), senza alcuna garanzia. Sorgenti:
+  Free software under the GNU AGPL version 3 (AGPLv3.txt), with no warranty.
+  Source code:
+    https://github.com/MazzMat/Aud2Vid
+
+  Aud2Vid usa come programmi separati FFmpeg 9.1 e, al suo interno, x264,
+  distribuiti con licenza GNU GPL versione 2 o successiva (file GPLv2.txt).
+  I sorgenti completi e lo script di compilazione sono nell'archivio
+  Aud2Vid-sorgenti-ffmpeg.zip, distribuito insieme a questo pacchetto.
+  Aud2Vid runs FFmpeg 9.1 (including x264) as separate programs, licensed under
+  the GNU GPL version 2 or later (GPLv2.txt). Complete sources and the build
+  script are in Aud2Vid-sorgenti-ffmpeg.zip, distributed with this package.
+  Le altre licenze sono in LICENZE-TERZI.txt / Other licenses: LICENZE-TERZI.txt
