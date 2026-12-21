@@ -1,5 +1,6 @@
 #!/bin/bash
 # Crea in dist/ i pacchetti per Mac (universale), Windows e Linux.
+# I nomi sono senza versione: i link releases/latest/download/... del README devono restare validi.
 # Uso, dal Mac con Docker attivo: pacchetti/crea-pacchetti.sh <cartella di lavoro>
 # La cartella di lavoro contiene:
 #   src/         sorgenti estratti in ffmpeg/ e x264/ (link nel README)
@@ -10,7 +11,6 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd); w=$(cd "$1" && pwd)
 wails=${WAILS:-$(go env GOPATH)/bin/wails}
 modcache=$(go env GOMODCACHE)
-version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["info"]["productVersion"])' "$root/wails.json")
 code=$w/codice; stage=$(mktemp -d "$w/pacchetti.XXXXXX"); dist=$root/dist
 mkdir -p "$code" "$dist" "$w/log"
 # Si compila una copia: l'app in build/bin può restare aperta.
@@ -34,7 +34,7 @@ linux() { # architettura
     /usr/local/go/bin/go build -buildvcs=false -trimpath -tags desktop,production,webkit2_41 -ldflags '-s -w' -o "/stage/linux-$1/Aud2Vid/Aud2Vid" .
   d=$stage/linux-$1/Aud2Vid
   cp "$w/out/linux-$1/ffmpeg" "$w/out/linux-$1/ffprobe" "$d/"; docs "$d"
-  COPYFILE_DISABLE=1 tar --no-xattrs -C "$stage/linux-$1" -czf "$dist/Aud2Vid-$version-linux-$1.tar.gz" Aud2Vid
+  COPYFILE_DISABLE=1 tar --no-xattrs -C "$stage/linux-$1" -czf "$dist/Aud2Vid-linux-$1.tar.gz" Aud2Vid
 }
 linux arm64 > "$w/log/linux-arm64.log" 2>&1 & la=$!
 linux amd64 > "$w/log/linux-amd64.log" 2>&1 & lx=$!
@@ -49,19 +49,19 @@ docs "$app/Contents/Resources"
 for f in ffmpeg ffprobe; do codesign --force -s - "$app/Contents/MacOS/$f"; done
 codesign --force -s - "$app"; codesign --verify --deep --strict "$app"
 cp "$root/pacchetti/LEGGIMI.txt" "$stage/mac/"
-rm -f "$dist/Aud2Vid-$version-mac.zip"
-(cd "$stage" && ditto -c -k --norsrc mac "$dist/Aud2Vid-$version-mac.zip")
+rm -f "$dist/Aud2Vid-mac.zip"
+(cd "$stage" && ditto -c -k --norsrc mac "$dist/Aud2Vid-mac.zip")
 
 "$wails" build -trimpath -platform windows/amd64,windows/arm64 > "$w/log/windows.log" 2>&1
 for a in amd64 arm64; do
   d=$stage/windows-$a/Aud2Vid; mkdir -p "$d"
   cp "build/bin/Aud2Vid-$a.exe" "$d/Aud2Vid.exe"; cp "$w/out/windows-$a/"*.exe "$d/"; docs "$d"
   sed -i '' $'s/$/\r/' "$d/LEGGIMI.txt"
-  rm -f "$dist/Aud2Vid-$version-windows-$a.zip"
-  (cd "$stage/windows-$a" && zip -qrX "$dist/Aud2Vid-$version-windows-$a.zip" Aud2Vid)
+  rm -f "$dist/Aud2Vid-windows-$a.zip"
+  (cd "$stage/windows-$a" && zip -qrX "$dist/Aud2Vid-windows-$a.zip" Aud2Vid)
 done
 
 wait $la || { tail -20 "$w/log/linux-arm64.log"; exit 1; }
 wait $lx || { tail -20 "$w/log/linux-amd64.log"; exit 1; }
-(cd "$dist" && shasum -a 256 "Aud2Vid-$version-"*.zip "Aud2Vid-$version-"*.tar.gz > SHA256.txt)
+(cd "$dist" && shasum -a 256 Aud2Vid-mac.zip Aud2Vid-windows-{amd64,arm64}.zip Aud2Vid-linux-{amd64,arm64}.tar.gz > SHA256.txt)
 ls -lh "$dist"

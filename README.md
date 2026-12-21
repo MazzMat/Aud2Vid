@@ -7,7 +7,19 @@ Trasforma una registrazione audio in un video MP4 con uno sfondo fisso: immagine
 
 Interfaccia in italiano e inglese.
 
-**[Scarica Aud2Vid](https://github.com/MazzMat/Aud2Vid/releases/latest)** per Mac, Windows e Linux: FFmpeg è già incluso.
+## Download
+
+Ultima versione, con FFmpeg già incluso:
+
+| Sistema | File |
+|---|---|
+| Mac (13 o successivo, Apple Silicon e Intel) | [Aud2Vid-mac.zip](https://github.com/MazzMat/Aud2Vid/releases/latest/download/Aud2Vid-mac.zip) |
+| Windows 10/11 (la maggior parte dei PC) | [Aud2Vid-windows-amd64.zip](https://github.com/MazzMat/Aud2Vid/releases/latest/download/Aud2Vid-windows-amd64.zip) |
+| Windows 11 su ARM | [Aud2Vid-windows-arm64.zip](https://github.com/MazzMat/Aud2Vid/releases/latest/download/Aud2Vid-windows-arm64.zip) |
+| Linux amd64 (Ubuntu 22.04, Debian 12 o successivi) | [Aud2Vid-linux-amd64.tar.gz](https://github.com/MazzMat/Aud2Vid/releases/latest/download/Aud2Vid-linux-amd64.tar.gz) |
+| Linux arm64 | [Aud2Vid-linux-arm64.tar.gz](https://github.com/MazzMat/Aud2Vid/releases/latest/download/Aud2Vid-linux-arm64.tar.gz) |
+
+[Novità e istruzioni per il primo avvio](https://github.com/MazzMat/Aud2Vid/releases/latest)
 
 <img src="docs/avanzata.png" width="760" alt="Aud2Vid in modalità Avanzata: due registrazioni in fila, forma d'onda con i tagli, anteprima dello sfondo e parametri del video">
 
